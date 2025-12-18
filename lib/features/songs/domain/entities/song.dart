@@ -1,0 +1,15 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'song.freezed.dart';
+
+@freezed
+abstract class Song with _$Song {
+  const factory Song({
+    required String id,
+    required String title,
+    required String artist,
+    required String summary,
+    required String lyrics,
+    required DateTime createdAt,
+  }) = _Song;
+}

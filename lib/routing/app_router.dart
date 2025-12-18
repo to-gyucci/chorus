@@ -2,29 +2,34 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:chorus/features/home/presentation/pages/home_page.dart';
+import 'package:chorus/features/songs/presentation/pages/songs_list_page.dart';
+import 'package:chorus/features/songs/presentation/pages/flashcard_page.dart';
 import 'package:chorus/routing/routes.dart';
 
 /// GoRouter Provider - 앱의 라우팅 설정을 관리
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: AppRoutes.home,
+    initialLocation: AppRoutes.songs,
     debugLogDiagnostics: true, // 개발 중 라우팅 로그 확인
     routes: [
       GoRoute(
-        path: AppRoutes.home,
-        name: AppRoutes.homeName,
+        path: AppRoutes.songs,
+        name: AppRoutes.songsName,
         builder: (BuildContext context, GoRouterState state) {
-          return const HomePage();
+          return const SongsListPage();
         },
       ),
-
-      // 추가 라우트는 여기에 정의
-      // GoRoute(
-      //   path: AppRoutes.settings,
-      //   name: AppRoutes.settingsName,
-      //   builder: (context, state) => const SettingsPage(),
-      // ),
+      GoRoute(
+        path: AppRoutes.flashcards,
+        name: AppRoutes.flashcardsName,
+        builder: (BuildContext context, GoRouterState state) {
+          final extra = state.extra as Map<String, String>?;
+          return FlashcardPage(
+            songId: extra?['songId'] ?? '',
+            songTitle: extra?['songTitle'] ?? 'Flashcards',
+          );
+        },
+      ),
     ],
 
     // 에러 페이지 (404 등)
@@ -38,7 +43,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             Text('페이지를 찾을 수 없습니다: ${state.uri}'),
             const SizedBox(height: 16),
             ElevatedButton(
-              onPressed: () => context.go(AppRoutes.home),
+              onPressed: () => context.go(AppRoutes.songs),
               child: const Text('홈으로 돌아가기'),
             ),
           ],
