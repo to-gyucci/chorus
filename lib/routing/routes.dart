@@ -5,11 +5,15 @@ class AppRoutes {
 
   // Route paths
   static const String home = '/';
+  static const String songs = '/songs';
+  static const String flashcards = '/flashcards';
   static const String settings = '/settings';
   static const String profile = '/profile';
 
   // Route names for debugging
   static const String homeName = 'home';
+  static const String songsName = 'songs';
+  static const String flashcardsName = 'flashcards';
   static const String settingsName = 'settings';
   static const String profileName = 'profile';
 }
